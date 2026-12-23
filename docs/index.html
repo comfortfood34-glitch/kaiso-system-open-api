@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiso System · API explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#123437;font:16px/1.5 system-ui}main{max-width:980px;margin:auto;padding:5vw 4vw}header{display:flex;justify-content:space-between;font:bold 13px monospace;letter-spacing:2px}h1{font-size:clamp(35px,6vw,66px);letter-spacing:-.05em;line-height:1;margin-bottom:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:32px 0 16px}button,a{color:inherit}button{border:none;border-radius:8px;padding:12px 16px;font-weight:bold;background:#e1e9e2;cursor:pointer}button[aria-pressed=true]{color:white;background:#123437}section{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;background:white}article{padding:24px;min-width:0}article+article{background:#102c30;color:#c0e8d6}pre,code{overflow-wrap:anywhere;white-space:pre-wrap}textarea{width:100%;height:265px;padding:10px;border:1px solid #b0c9bc;border-radius:8px}#run{background:#ff895c;margin-top:12px}small{letter-spacing:1px;font-weight:bold}footer{margin-top:20px}@media(max-width:680px){section{grid-template-columns:1fr}}
+</style>
+<main><header>KAISO SYSTEM <span>SDK / 0.2.0</span></header>
+<h1>API explorer</h1><p>Local sandbox · Synthetic data only. No payments, messages or live bookings.</p>
+<nav></nav><section><article><small>REQUEST</small><p><code></code></p><label>Example JSON<textarea spellcheck="false"></textarea></label><button id="run">Run locally →</button></article>
+<article><small>RESPONSE</small><pre aria-live="polite">Ready for your first request.</pre></article></section>
+<footer><a href="/openapi.json">OpenAPI 3.0.3</a> · <a href="/swagger">Swagger UI (CDN)</a> · Use a different operation ID when changing a payload.</footer></main>
+<script type="module">
+const $=s=>document.querySelector(s);
+if(location.hostname!=='127.0.0.1') throw Error('Start python demo.py');
+const spec=await (await fetch('/openapi.json')).json();
+for(const [path,methods] of Object.entries(spec.paths)){
+ const [verb,op]=Object.entries(methods)[0],button=document.createElement('button');
+ button.textContent=op.summary;
+ $('nav').append(button);
+ button.onclick=()=>{
+  for(const item of document.querySelectorAll('nav button'))item.setAttribute('aria-pressed',String(item===button));
+  const body=op.requestBody?.content['application/json'].example;
+  $('textarea').value=JSON.stringify({...Object.fromEntries(op.parameters.map(p=>[p.name,p.example])),...body},null,2);
+  $('code').textContent=verb.toUpperCase()+' '+path;
+  $('pre').textContent='Ready · '+op.operationId;
+  $('#run').onclick=async()=>{
+   try{
+    const input=JSON.parse($('textarea').value),headers=op.security?{'X-API-Key':'sandbox'}:{};
+    let route=path;
+    const query=new URLSearchParams();
+    for(const p of op.parameters){
+     const value=input[p.name];delete input[p.name];
+     if(p.in==='header')headers[p.name]=value;
+     if(p.in==='query')query.set(p.name,value);
+     if(p.in==='path')route=path.replace('{restaurant_id}',encodeURIComponent(value));
+    }
+    if(body)headers['Content-Type']='application/json';
+    const res=await fetch(route+(query.size?'?'+query:''),{method:verb.toUpperCase(),headers,body:body?JSON.stringify(input):undefined});
+    $('pre').textContent='HTTP '+res.status+'\n\n'+JSON.stringify(await res.json(),null,2);
+   }catch(e){$('pre').textContent=e.message}
+  };
+ };
+}
+$('nav button').click();
+</script></html>

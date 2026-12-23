@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaiso-system-open-api"
+version = "0.2.0"
+description = "Server-side restaurant client for Kaiso System"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/comfortfood34-glitch/kaiso-system-open-api"
+
+[tool.setuptools]
+py-modules = ["kaiso"]

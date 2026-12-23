@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Kaiso System Open API. Python and Node clients connect to menu, order and reservation endpoints.">
+<rect width="1200" height="300" rx="22" fill="#102c30"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#fbf4df">
+<circle cx="68" cy="59" r="13" fill="#ff845a"/>
+<text x="96" y="67" font-size="21" letter-spacing="5">KAISO SYSTEM</text>
+<text x="48" y="169" font-size="86" font-weight="bold" letter-spacing="-4">Open API</text>
+<text x="55" y="243" font-size="25" fill="#b9dbcf">Restaurant SDK    /    v0.2.0</text>
+<path d="M715 150H810V69H890M810 150H890M810 150V231H890" fill="none" stroke="#81b5a8" stroke-width="3"/>
+<circle cx="810" cy="150" r="8" fill="#ff845a"/>
+<rect x="520" y="97" width="202" height="106" rx="18" fill="#b9dbcf"/>
+<g font-size="24" text-anchor="middle" fill="#102c30" font-weight="bold"><text x="621" y="143">Python</text><text x="621" y="176">Node.js</text></g>
+<g fill="#204348"><rect x="890" y="38" width="255" height="62" rx="15"/><rect x="890" y="119" width="255" height="62" rx="15"/><rect x="890" y="200" width="255" height="62" rx="15"/></g>
+<g font-size="24"><text x="922" y="77">Menus</text><text x="922" y="158">Orders</text><text x="922" y="239">Reservations</text></g></g></svg>

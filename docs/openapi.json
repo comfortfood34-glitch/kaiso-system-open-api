@@ -1,0 +1,247 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kaiso System · Restaurant SDK",
+    "version": "0.2.0",
+    "description": "Local sandbox. Use sandbox as the plugin key. Synthetic examples only. Production checkout fields depend on the tenant."
+  },
+  "components": {
+    "securitySchemes": {
+      "plugin": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "paths": {
+    "/api/public/menu/{restaurant_id}": {
+      "get": {
+        "operationId": "menu",
+        "summary": "Read menu",
+        "parameters": [
+          {
+            "name": "restaurant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "demo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or replay"
+          },
+          "default": {
+            "description": "Invalid input or unavailable service"
+          }
+        }
+      }
+    },
+    "/api/plugins/external-site/reservations/availability": {
+      "get": {
+        "operationId": "availability",
+        "summary": "Find a table",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2030-05-01"
+          },
+          {
+            "name": "guests",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or replay"
+          },
+          "default": {
+            "description": "Invalid input or unavailable service"
+          }
+        },
+        "security": [
+          {
+            "plugin": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/external-site/reservations": {
+      "post": {
+        "operationId": "reserve",
+        "summary": "Reserve a table",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "demo-book"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or replay"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "409": {
+            "description": "Operation ID conflict"
+          },
+          "default": {
+            "description": "Invalid input or unavailable service"
+          }
+        },
+        "security": [
+          {
+            "plugin": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "customer_name": "Demo",
+                "customer_phone": "+000000000",
+                "date": "2030-05-01",
+                "time": "20:00",
+                "guests": 2,
+                "policy_accepted": true
+              },
+              "schema": {
+                "type": "object",
+                "required": [
+                  "customer_name",
+                  "customer_phone",
+                  "date",
+                  "time",
+                  "guests",
+                  "policy_accepted"
+                ],
+                "properties": {
+                  "customer_name": {
+                    "type": "string"
+                  },
+                  "customer_phone": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  },
+                  "guests": {
+                    "type": "integer"
+                  },
+                  "policy_accepted": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/order": {
+      "post": {
+        "operationId": "order",
+        "summary": "Submit an order",
+        "parameters": [
+          {
+            "name": "X-Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "demo-order"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success or replay"
+          },
+          "409": {
+            "description": "Operation ID conflict"
+          },
+          "default": {
+            "description": "Invalid input or unavailable service"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "customer_name": "Demo",
+                "customer_phone": "+000000000",
+                "restaurant_id": "demo",
+                "items": [
+                  {
+                    "product_id": "rice",
+                    "quantity": 1
+                  }
+                ],
+                "order_type": "pickup",
+                "payment_method": "cash"
+              },
+              "schema": {
+                "type": "object",
+                "required": [
+                  "customer_name",
+                  "customer_phone",
+                  "restaurant_id",
+                  "items",
+                  "order_type",
+                  "payment_method"
+                ],
+                "properties": {
+                  "customer_name": {
+                    "type": "string"
+                  },
+                  "customer_phone": {
+                    "type": "string"
+                  },
+                  "restaurant_id": {
+                    "type": "string"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "order_type": {
+                    "type": "string"
+                  },
+                  "payment_method": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name":"kaiso-system-open-api",
+  "version":"0.2.0",
+  "type":"module",
+  "description":"Server-side restaurant client for Kaiso System",
+  "license":"Apache-2.0",
+  "repository":"github:comfortfood34-glitch/kaiso-system-open-api",
+  "engines":{"node":">=22"},
+  "exports":"./kaiso.mjs",
+  "files":["kaiso.mjs","docs","examples","SECURITY.md","CHANGELOG.md","CONTRIBUTING.md"],
+  "scripts":{"test":"node --test test_kaiso.mjs"}
+}

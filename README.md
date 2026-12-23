@@ -1,9 +1,37 @@
+![Kaiso System Open API · Python and Node.js clients for menus, orders and reservations](docs/flow.svg)
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-15514b)](kaiso.py) [![Node](https://img.shields.io/badge/Node.js-22%2B-15514b)](kaiso.mjs) [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.3-ec8051)](docs/openapi.json) [![Apache](https://img.shields.io/badge/License-Apache_2.0-15383b)](LICENSE)
+
+**English** · [Português](docs/pt.md) · [Español](docs/es.md)　 |　 [Examples](examples) · [API](#integration-contract) · [Changelog](CHANGELOG.md)
+
 # Kaiso System Open API
 
-Server-side clients for restaurant storefronts using Kaiso System. Preview 0.1.0.
-Apache-2.0 covers this SDK. The hosted service and restaurant data are separate.
-No third-party dependencies. Copy kaiso.py (Python 3.10+) or kaiso.mjs (Node 22+)
-next to your server code. Use a trusted HTTPS origin without /api or a tenant path.
+Connect a restaurant storefront to Kaiso System from Python or Node.js. Read menus, check table availability and send orders or reservations. Both clients use the standard library and keep restaurant credentials on the server.
+
+## Try a complete checkout locally
+
+Clone the project. The demo requires Python 3.10+, Node.js 22+ and OpenSSL 1.1.1+ on PATH. No account or real customer details are needed.
+
+```sh
+git clone https://github.com/comfortfood34-glitch/kaiso-system-open-api.git
+cd kaiso-system-open-api
+python3 demo.py
+```
+
+Open the loopback URL printed in your terminal. Select an operation, edit the synthetic JSON and click **Run locally**. Repeat an order to see the same ID. Change its quantity while keeping the ID to trigger a conflict. Stop with Ctrl+C to clear the data.
+
+| Explore | What you get |
+|---|---|
+| Local homepage | Offline interactive sandbox with editable requests |
+| /swagger | Optional Swagger UI loaded from jsDelivr. Enter only the demo key `sandbox` |
+| /openapi.json | [Portable contract](docs/openapi.json) with four operations |
+| [Python](examples/checkout.py) · [Node.js](examples/checkout.mjs) | End-to-end synthetic checkout scripts run by demo.py |
+
+The local server simulates a restaurant. Its response shapes and validation rules are illustrative. No live tenant has been certified. Apache-2.0 covers this SDK. The hosted service and restaurant data are separate.
+
+## Install from source
+
+From the checkout run `python3 -m pip install .` inside a virtual environment. For Node.js run `npm install /absolute/path/to/kaiso-system-open-api` in your app and import Kaiso from `kaiso-system-open-api`. Alternatively copy kaiso.py or kaiso.mjs next to your code as shown below. Configure a trusted HTTPS origin without a path.
 
 ## Read the menu
 Set KAISO_ORIGIN and RESTAURANT_ID in your server environment.
@@ -62,6 +90,12 @@ Successful calls return parsed JSON. Redirects are refused. No automatic retries
 
 ## Local verification
 
-Run `python -m unittest` and `node --test test_kaiso.mjs`.
-Tests use synthetic data and mocked HTTP. Live compatibility remains unverified.
-Contributions should include regression tests and exclude keys and customer data.
+```sh
+python3 -m unittest
+node --test test_kaiso.mjs
+python3 demo.py --test
+```
+
+The first two commands run 12 mocked tests. The last starts a temporary local TLS server and checks both clients, order replay and conflict detection. No production calls.
+
+[Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)
