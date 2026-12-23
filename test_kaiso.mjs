@@ -31,3 +31,25 @@ test('order', async () => {
 });
 test('consent', () => assert.throws(() => client.reserve({}, 'one')));
 test('missing key', () => assert.rejects(new Kaiso('https://example.org').availability('2030-01-02')));
+
+import {readFileSync} from 'node:fs';
+const contracts = JSON.parse(readFileSync(new URL('./examples/contracts.json', import.meta.url)));
+for (const [name,args,verb,path,access] of contracts) {
+  test(name, async () => {
+    await client[name](...args);
+    assert.equal(request.method,verb);
+    assert.equal(new URL(request.url).pathname,path);
+    assert.equal('Authorization' in request.headers,access==='staff');
+    assert.equal('X-Session-Token' in request.headers,['session','step'].includes(access));
+    assert.equal('X-Stepup-Token' in request.headers,access==='step');
+    assert.equal('X-API-Key' in request.headers,false);
+  });
+}
+test('missing credentials',async()=>{
+  assert.throws(()=>client.tables(''));
+  await assert.rejects(client.cancel_reservation('R','demo','session',''));
+});
+test('past and nonexistent local time',()=>{
+  for(const [date,time] of [['2020-01-01','20:00'],['2030-03-31','02:30']])
+    assert.throws(()=>client.update_reservation('R',{date,time,guests:2},'Europe/Madrid','demo'));
+});

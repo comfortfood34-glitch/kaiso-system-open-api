@@ -1,0 +1,179 @@
+[
+  [
+    "reservation",
+    [
+      "demo",
+      "demo",
+      "demo"
+    ],
+    "GET",
+    "/api/public/reservation/demo",
+    "session"
+  ],
+  [
+    "cancel_reservation",
+    [
+      "demo",
+      "demo",
+      "demo",
+      "demo"
+    ],
+    "PATCH",
+    "/api/public/reservation/demo",
+    "step"
+  ],
+  [
+    "reservations",
+    [
+      "demo"
+    ],
+    "GET",
+    "/api/reservations",
+    "staff"
+  ],
+  [
+    "slots",
+    [
+      "2030-05-01",
+      "demo"
+    ],
+    "GET",
+    "/api/reservations/slots",
+    "staff"
+  ],
+  [
+    "set_slots",
+    [
+      {
+        "date": "2030-05-01",
+        "max_slots": 10
+      },
+      "demo"
+    ],
+    "POST",
+    "/api/reservations/slots",
+    "staff"
+  ],
+  [
+    "create_reservation",
+    [
+      {
+        "customer_name": "Demo",
+        "customer_phone": "+000000000",
+        "date": "2030-05-01",
+        "time": "20:00",
+        "guests": 2
+      },
+      "Europe/Madrid",
+      "demo"
+    ],
+    "POST",
+    "/api/reservations",
+    "staff"
+  ],
+  [
+    "update_reservation",
+    [
+      "demo",
+      {
+        "date": "2030-05-01",
+        "time": "20:00",
+        "guests": 2,
+        "notes": "Window seat",
+        "status": "confirmed"
+      },
+      "Europe/Madrid",
+      "demo"
+    ],
+    "PATCH",
+    "/api/reservations/demo",
+    "staff"
+  ],
+  [
+    "no_show",
+    [
+      "demo",
+      "demo"
+    ],
+    "POST",
+    "/api/admin/reservations/demo/mark-no-show",
+    "staff"
+  ],
+  [
+    "fulfilled",
+    [
+      "demo",
+      "demo"
+    ],
+    "POST",
+    "/api/admin/reservations/demo/mark-fulfilled",
+    "staff"
+  ],
+  [
+    "tables",
+    [
+      "demo"
+    ],
+    "GET",
+    "/api/tables",
+    "staff"
+  ],
+  [
+    "table_status",
+    [
+      "demo",
+      "available",
+      "demo"
+    ],
+    "PATCH",
+    "/api/tables/demo/status",
+    "staff"
+  ],
+  [
+    "kitchen",
+    [
+      "pending",
+      "demo"
+    ],
+    "GET",
+    "/api/orders/",
+    "staff"
+  ],
+  [
+    "order_status",
+    [
+      "demo",
+      "pending",
+      "demo"
+    ],
+    "PATCH",
+    "/api/orders/demo/status",
+    "staff"
+  ],
+  [
+    "track",
+    [
+      "demo",
+      "demo"
+    ],
+    "GET",
+    "/api/tracking/public/demo",
+    "public"
+  ],
+  [
+    "save_address",
+    [
+      "demo",
+      {
+        "phone": "+000000000",
+        "address": {
+          "street": "Demo 1"
+        },
+        "set_default": false
+      }
+    ],
+    "POST",
+    "/api/public/customer/address/demo",
+    "public"
+  ]
+]

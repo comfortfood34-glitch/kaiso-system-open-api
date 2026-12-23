@@ -1,6 +1,18 @@
+[![Kaiso System · Cómo funciona el restaurante · KDS · WhatsApp · Karol](kaiso-es.svg)](operations.md)
+
 # Kaiso System · Guía de integración
 
 [English](../README.md) · [Português](pt.md) · [Contrato OpenAPI](openapi.json)
+
+## Cómo funciona el restaurante
+
+El KDS es la pantalla de cocina. Cuando el equipo cambia un pedido a en preparación o listo, Kaiso actualiza la cocina. Con WhatsApp conectado, Karol puede atender a los clientes y la plataforma puede enviar confirmaciones y avisos. El SDK consulta y actualiza estados. Kaiso gestiona la conexión del número y los eventos en tiempo real.
+
+- Reservas — consulta horarios, reserva, busca por código o cancela con verificación adicional. El equipo puede confirmar, cambiar la fecha, ajustar comensales y límites diarios y registrar asistencia o ausencia. Comprueba el aforo antes de cambiar la reserva.
+- Reparto — guarda la dirección con autorización y consulta preparación, salida y entrega. El mapa y la hora estimada dependen de la configuración y del repartidor.
+- Sala — consulta mesas libres, reservadas u ocupadas. La cola local en Python llama al primer grupo que cabe en la mesa y registra la ocupación. No se sincroniza automáticamente con la sala.
+
+[SDK · 19 operaciones](operations.md) · [OpenAPI](openapi.json)
 
 ## Simula una venta
 
@@ -12,7 +24,7 @@ python3 demo.py
 
 Abre la dirección local indicada. Elige **Read menu** para consultar el producto de prueba. En **Submit an order**, pulsa **Run locally** dos veces. El número de pedido se mantiene. Cambia la cantidad sin modificar el identificador para comprobar el error 409. Para otra compra utiliza un identificador nuevo. Ctrl+C cierra la sesión y borra los datos.
 
-Para reservar, consulta **Find a table** antes de **Reserve a table**. Utiliza datos ficticios. La página principal funciona sin conexión. Swagger en /swagger carga recursos externos y utiliza la clave de prueba `sandbox`.
+Para reservar, consulta **Find a table** antes de **Reserve a table**. Utiliza datos ficticios. La página principal funciona sin conexión. Swagger en /swagger carga recursos externos y es de solo lectura.
 
 ## Integra desde el servidor
 

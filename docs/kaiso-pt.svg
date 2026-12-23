@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="635" viewBox="0 0 1000 635">
+<rect width="1000" height="635" rx="26" fill="#102c30"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#fff6e5">
+<circle cx="55" cy="55" r="13" fill="#ff895c"/>
+<text x="85" y="65" font-size="29" letter-spacing="4">KAISO SYSTEM</text>
+<text x="950" y="65" font-size="29" text-anchor="end" fill="#b9dbcf">v0.3.0</text>
+<text x="40" y="155" font-weight="bold" font-size="78" letter-spacing="-3">Open API</text>
+<text x="950" y="145" font-size="32" fill="#b9dbcf" text-anchor="end">Python  /  Node.js</text>
+<path d="M45 195H955" stroke="#487273" stroke-width="2"/><text x="45" y="253" font-size="27" letter-spacing="1" fill="#fda27c">SDK E FERRAMENTAS</text><rect x="45" y="275" width="433" height="69" rx="13" fill="#b9dbcf"/><text x="67" y="322" font-size="35" fill="#102c30">Reservas</text><rect x="45" y="357" width="433" height="69" rx="13" fill="#b9dbcf"/><text x="67" y="404" font-size="35" fill="#102c30">Mesas</text><rect x="45" y="439" width="433" height="69" rx="13" fill="#b9dbcf"/><text x="67" y="486" font-size="35" fill="#102c30">Fila local</text><text x="520" y="253" font-size="27" letter-spacing="1" fill="#fda27c">PLATAFORMA KAISO</text><rect x="520" y="275" width="433" height="69" rx="13" fill="#21494b"/><text x="542" y="322" font-size="35" fill="#fff6e5">Endereço e entrega</text><rect x="520" y="357" width="433" height="69" rx="13" fill="#21494b"/><text x="542" y="404" font-size="35" fill="#fff6e5">KDS · Cozinha</text><rect x="520" y="439" width="433" height="69" rx="13" fill="#21494b"/><text x="542" y="486" font-size="35" fill="#fff6e5">WhatsApp · Karol</text><rect x="45" y="528" width="433" height="69" rx="13" fill="#b9dbcf"/><text x="67" y="575" font-size="35" fill="#102c30">Cardápio e pedidos</text><rect x="520" y="528" width="433" height="69" rx="13" fill="#21494b"/><text x="542" y="575" font-size="35">OpenAPI · Swagger</text></g></svg>

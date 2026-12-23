@@ -1,4 +1,4 @@
-![Kaiso System Open API · Python and Node.js clients for menus, orders and reservations](docs/flow.svg)
+[![Kaiso System · Restaurant operations · KDS · WhatsApp · Karol](docs/kaiso-en.svg)](docs/operations.md)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-15514b)](kaiso.py) [![Node](https://img.shields.io/badge/Node.js-22%2B-15514b)](kaiso.mjs) [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.3-ec8051)](docs/openapi.json) [![Apache](https://img.shields.io/badge/License-Apache_2.0-15383b)](LICENSE)
 
@@ -7,6 +7,16 @@
 # Kaiso System Open API
 
 Connect a restaurant storefront to Kaiso System from Python or Node.js. Read menus, check table availability and send orders or reservations. Both clients use the standard library and keep restaurant credentials on the server.
+
+## Restaurant operations
+
+Manage reservations, table status, kitchen orders and delivery tracking from your server. The Kaiso kitchen display system (KDS) receives order updates. When WhatsApp is connected, Karol can assist customers and the platform can send confirmations and status messages. The SDK does not connect a WhatsApp number or stream kitchen events directly.
+
+- Check availability, book, look up or cancel with customer verification. Staff can reschedule, confirm, set daily limits and record attendance or no-shows.
+- Save authorized addresses and track preparation, dispatch and delivery. A map and ETA depend on configuration and available driver data.
+- Check table status. Use the optional Python SQLite queue to call the next party that fits. The queue stays on one machine.
+
+[SDK · 19 operations](docs/operations.md) · [OpenAPI](docs/openapi.json)
 
 ## Try a complete checkout locally
 
@@ -23,8 +33,8 @@ Open the loopback URL printed in your terminal. Select an operation, edit the sy
 | Explore | What you get |
 |---|---|
 | Local homepage | Offline interactive sandbox with editable requests |
-| /swagger | Optional Swagger UI loaded from jsDelivr. Enter only the demo key `sandbox` |
-| /openapi.json | [Portable contract](docs/openapi.json) with four operations |
+| /swagger | Optional Swagger UI loaded from jsDelivr. Read-only reference |
+| /openapi.json | [Portable contract](docs/openapi.json) with 19 operations |
 | [Python](examples/checkout.py) · [Node.js](examples/checkout.mjs) | End-to-end synthetic checkout scripts run by demo.py |
 
 The local server simulates a restaurant. Its response shapes and validation rules are illustrative. No live tenant has been certified. Apache-2.0 covers this SDK. The hosted service and restaurant data are separate.
@@ -96,6 +106,6 @@ node --test test_kaiso.mjs
 python3 demo.py --test
 ```
 
-The first two commands run 12 mocked tests. The last starts a temporary local TLS server and checks both clients, order replay and conflict detection. No production calls.
+The first two commands run 47 local checks. The last starts a temporary local TLS server and checks both clients, order replay and conflict detection. No production calls.
 
 [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)

@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Kaiso System · Restaurant SDK",
-    "version": "0.2.0",
-    "description": "Local sandbox. Use sandbox as the plugin key. Synthetic examples only. Production checkout fields depend on the tenant."
+    "title": "Kaiso System \u00b7 Restaurant SDK",
+    "version": "0.3.0",
+    "description": "Server SDK contract. Only the four original operations are simulated locally. Use staging and synthetic data for other operations."
   },
   "components": {
     "securitySchemes": {
@@ -11,6 +11,20 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-API-Key"
+      },
+      "staff": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "Session": {
+        "type": "apiKey",
+        "name": "X-Session-Token",
+        "in": "header"
+      },
+      "Stepup": {
+        "type": "apiKey",
+        "name": "X-Stepup-Token",
+        "in": "header"
       }
     }
   },
@@ -237,6 +251,523 @@
                     "type": "string"
                   }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/reservation/{code}": {
+      "get": {
+        "operationId": "reservation",
+        "summary": "Reservation",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "restaurant_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "Session": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "cancel_reservation",
+        "summary": "Cancel reservation",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "restaurant_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "Session": [],
+            "Stepup": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "action": "cancel"
+              },
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations": {
+      "get": {
+        "operationId": "reservations",
+        "summary": "Reservations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "create_reservation",
+        "summary": "Create reservation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "customer_name": "Demo",
+                "customer_phone": "+000000000",
+                "date": "2030-05-01",
+                "time": "20:00",
+                "guests": 2
+              },
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/slots": {
+      "get": {
+        "operationId": "slots",
+        "summary": "Slots",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "set_slots",
+        "summary": "Set slots",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "date": "2030-05-01",
+                "max_slots": 10
+              },
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{reservation_id}": {
+      "patch": {
+        "operationId": "update_reservation",
+        "summary": "Update reservation",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "date": "2030-05-01",
+                "time": "20:00",
+                "guests": 2,
+                "notes": "Window seat",
+                "status": "confirmed"
+              },
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reservations/{reservation_id}/mark-no-show": {
+      "post": {
+        "operationId": "no_show",
+        "summary": "No show",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      }
+    },
+    "/api/admin/reservations/{reservation_id}/mark-fulfilled": {
+      "post": {
+        "operationId": "fulfilled",
+        "summary": "Fulfilled",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      }
+    },
+    "/api/tables": {
+      "get": {
+        "operationId": "tables",
+        "summary": "Tables",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      }
+    },
+    "/api/tables/{table_id}/status": {
+      "patch": {
+        "operationId": "table_status",
+        "summary": "Table status",
+        "parameters": [
+          {
+            "name": "table_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      }
+    },
+    "/api/orders/": {
+      "get": {
+        "operationId": "kitchen",
+        "summary": "Kitchen",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      }
+    },
+    "/api/orders/{order_id}/status": {
+      "patch": {
+        "operationId": "order_status",
+        "summary": "Order status",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "security": [
+          {
+            "staff": []
+          }
+        ]
+      }
+    },
+    "/api/tracking/public/{order_id}": {
+      "get": {
+        "operationId": "track",
+        "summary": "Track",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "restaurant_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true
+      }
+    },
+    "/api/public/customer/address/{restaurant_id}": {
+      "post": {
+        "operationId": "save_address",
+        "summary": "Save address",
+        "parameters": [
+          {
+            "name": "restaurant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "default": {
+            "description": "Request rejected"
+          }
+        },
+        "x-live-only": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "phone": "+000000000",
+                "address": {
+                  "street": "Demo 1"
+                },
+                "set_default": false
+              },
+              "schema": {
+                "type": "object"
               }
             }
           }
